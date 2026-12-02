@@ -5,9 +5,12 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Creeper;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -134,6 +137,18 @@ public class SisyphusPlugin extends JavaPlugin implements Listener {
     }
 
     // ---------- Events ----------
+
+    // A creeper that is about to explode during a trial counts as a failure, so the explosion is cancelled
+    @EventHandler
+    public void onPrime(ExplosionPrimeEvent event) {
+        Entity e = event.getEntity();
+        if (!(e instanceof Creeper)) {
+            return;
+        }
+        if (trials.onCreeperPrimed((Creeper) e)) {
+            event.setCancelled(true);
+        }
+    }
 
     // Dying in a trial sends the player to their checkpoint, which counts as a failed attempt
     @EventHandler
