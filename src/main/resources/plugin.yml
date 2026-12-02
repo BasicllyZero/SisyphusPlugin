@@ -1,0 +1,10 @@
+name: SisyphusPlugin
+version: 1.0
+main: com.example.sisyphus.SisyphusPlugin
+api-version: 1.12
+author: you
+description: Moderation punishment: a 1000-block creeper trial in the Nether
+commands:
+  sisyphus:
+    description: Start, check, or release a Sisyphus punishment, or open the config menu
+    usage: /sisyphus <player> | release <player> | status <player> | config
