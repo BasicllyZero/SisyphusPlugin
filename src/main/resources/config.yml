@@ -1,0 +1,39 @@
+# Sisyphus settings. Use /sisyphus config in game to change these,
+# or edit this file and restart the server.
+
+route:
+  # Length of the trial route in blocks
+  length: 1000
+  # The route saves a checkpoint every this many blocks
+  checkpoint-interval: 100
+
+trial:
+  # Health the target is set to at the start (1.0 = half a heart)
+  start-health: 1.0
+  # How often the trial updates, in ticks (20 ticks = 1 second)
+  update-interval-ticks: 5
+
+creeper:
+  # The creeper is pulled back toward the target past this distance
+  max-distance: 12
+  # How hard the plugin pushes the creeper along the route
+  push-strength: 0.35
+  # If the creeper ignites or dies, the trial resets to the last checkpoint
+  reset-on-ignite: true
+
+sabotage:
+  # Chance per minute that a random event happens during a trial (0.15 = 15%)
+  chance-per-minute: 0.15
+  # Relative weights for each event type. Set to 0 to turn one off.
+  weight-lava: 1
+  weight-fire: 1
+  weight-gust: 1
+  weight-wander: 1
+  # Lava strip width, in blocks
+  lava-width: 3
+  # Fire patch radius, in blocks
+  fire-radius: 2
+  # How hard the gust pushes the creeper back
+  gust-strength: 1.2
+  # How far off the route the creeper wanders when it wanders
+  wander-distance: 8
