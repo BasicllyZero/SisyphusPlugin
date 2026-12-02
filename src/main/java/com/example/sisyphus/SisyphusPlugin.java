@@ -19,6 +19,7 @@ public class SisyphusPlugin extends JavaPlugin implements Listener {
 
     private SisyphusLog log;
     private TrialManager trials;
+    private ConfigMenu configMenu;
 
     @Override
     public void onEnable() {
@@ -26,8 +27,10 @@ public class SisyphusPlugin extends JavaPlugin implements Listener {
         log = new SisyphusLog(getDataFolder(), getLogger());
         trials = new TrialManager(this, log);
         trials.load();
+        configMenu = new ConfigMenu(this);
 
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(configMenu, this);
         getCommand("sisyphus").setExecutor(this);
 
         // Trial update: steering, checkpoints, sabotage rolls, action bar
@@ -66,8 +69,11 @@ public class SisyphusPlugin extends JavaPlugin implements Listener {
                 status(sender, args);
                 break;
             case "config":
-                sender.sendMessage(ChatColor.GRAY + "The config menu is coming in the next update. "
-                        + "For now, edit config.yml and restart the server.");
+                if (sender instanceof Player) {
+                    configMenu.open((Player) sender);
+                } else {
+                    sender.sendMessage("The config menu is for players only. Edit config.yml instead.");
+                }
                 break;
             default:
                 start(sender, args[0]);
@@ -81,7 +87,7 @@ public class SisyphusPlugin extends JavaPlugin implements Listener {
         sender.sendMessage(ChatColor.GRAY + "/sisyphus <player>  start a trial");
         sender.sendMessage(ChatColor.GRAY + "/sisyphus release <player>  end a trial early");
         sender.sendMessage(ChatColor.GRAY + "/sisyphus status <player>  show progress");
-        sender.sendMessage(ChatColor.GRAY + "/sisyphus config  config menu (coming soon)");
+        sender.sendMessage(ChatColor.GRAY + "/sisyphus config  open the config menu");
     }
 
     private void start(CommandSender sender, String name) {
