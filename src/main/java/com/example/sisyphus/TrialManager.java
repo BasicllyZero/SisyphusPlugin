@@ -128,6 +128,23 @@ public class TrialManager {
         failAndReset(t, target, "You died.");
     }
 
+    // Called when a creeper is about to explode. Returns true if it belongs to a trial,
+    // in which case the explosion is the trial's failure and the caller should cancel it.
+    public boolean onCreeperPrimed(Creeper c) {
+        for (Map.Entry<UUID, Creeper> entry : creepers.entrySet()) {
+            if (!entry.getValue().equals(c)) {
+                continue;
+            }
+            Trial t = trials.get(entry.getKey());
+            Player p = Bukkit.getPlayer(entry.getKey());
+            if (t != null && p != null && p.isOnline()) {
+                failAndReset(t, p, "The creeper ignited!");
+            }
+            return true;
+        }
+        return false;
+    }
+
     // Runs every update interval (about 0.25 seconds)
     public void tick() {
         long now = System.currentTimeMillis();
@@ -156,10 +173,6 @@ public class TrialManager {
         }
 
         c.setTarget(null);
-        if (c.isIgnited() && plugin.getConfig().getBoolean("creeper.reset-on-ignite", true)) {
-            failAndReset(t, p, "The creeper ignited!");
-            return;
-        }
 
         String event = sabotage.roll(t, c, now);
         if (event != null) {
